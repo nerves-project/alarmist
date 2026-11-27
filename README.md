@@ -16,6 +16,18 @@ for subscriptions, conditional logic, and other advanced features. It is
 designed to be non-intrusive and adheres to existing conventions for naming and
 using alarms. Only the end user's application needs to depend on Alarmist.
 
+## Installation
+
+Add `alarmist` to the dependencies in your project's `mix.exs` or, if your
+project uses [Igniter](https://igniter.hexdocs.pm/), run:
+
+```sh
+mix igniter.install alarmist
+```
+
+No configuration is required. Pass `--example-alarms` to also get two [managed
+alarms](#managed-alarms) to start from.
+
 ## What are alarms
 
 Alarms are different from events. While events can convey any information, an
