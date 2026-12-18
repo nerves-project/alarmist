@@ -13,7 +13,7 @@ defmodule Alarmist.MixProject do
     [
       app: :alarmist,
       version: @version,
-      elixir: "~> 1.16",
+      elixir: "~> 1.17",
       elixirc_paths: elixirc_paths(Mix.env()),
       description: @description,
       package: package(),
