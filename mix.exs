@@ -93,7 +93,8 @@ defmodule Alarmist.MixProject do
       {:igniter, "~> 0.9", optional: true, runtime: false},
       {:ex_doc, "~> 0.27", only: :docs, runtime: false},
       {:credo, "~> 1.6", only: [:dev, :test], runtime: false},
-      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}
+      {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
+      {:markdown_formatter, "~> 2.0", only: [:dev, :test], runtime: false}
     ]
   end
 

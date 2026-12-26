@@ -2,6 +2,7 @@
   SPDX-FileCopyrightText: 2024 SmartRent Technologies, Inc.
   SPDX-License-Identifier: CC-BY-4.0
 -->
+
 # Alarmist
 
 [![Hex version](https://img.shields.io/hexpm/v/alarmist.svg "Hex version")](https://hex.pm/packages/alarmist)
@@ -52,8 +53,8 @@ Warning   SomethingIsWrong  2025-05-26 20:08:48 (2s)  Some optional description
 ```
 
 Likewise, code should always be able to know the state of the alarm. If your
-code started after the event was sent, then it would be missed. Of course,
-you can work around this, but with alarms there's an expectation that the alarm
+code started after the event was sent, then it would be missed. Of course, you
+can work around this, but with alarms there's an expectation that the alarm
 state is always accessible.
 
 Alarmist builds on this and can build off alarms you have to make new ones that
@@ -65,10 +66,10 @@ Alarms are one tool in the fault management toolbox. They give a name to
 persistent conditions that are involved with non-local remediation to clear.
 
 Persistent in this sense means that the alarm continues to exist until reported
-otherwise. It is not transient. For example, a supervised GenServer that
-crashes is a transient fault since its supervisor is going to restart it. An
-issue like a remote server no longer being reachable is persistent. It may
-become reachable in a few seconds or hours or more.
+otherwise. It is not transient. For example, a supervised GenServer that crashes
+is a transient fault since its supervisor is going to restart it. An issue like
+a remote server no longer being reachable is persistent. It may become reachable
+in a few seconds or hours or more.
 
 Non-local remediation means that the code that sets the alarm does so to either
 help or get help from somewhere else like another library or a person. For
@@ -80,8 +81,8 @@ internet is unreachable so that UI code could show the issue to a nearby human.
 Erlang's Alarm Handler allows `AlarmId`s to be any Erlang term. While very
 flexible, structure helps and Alarmist supports two `AlarmId` styles:
 
-* Atoms - `InternetDown` or `:disk_full`
-* Tagged tuples - `{NetworkBroken, "eth0"}` or `{FancyAlarm, :something, 1}`
+- Atoms - `InternetDown` or `:disk_full`
+- Tagged tuples - `{NetworkBroken, "eth0"}` or `{FancyAlarm, :something, 1}`
 
 Alarmist refers to the atom in atom-only `AlarmId`s or the first element of the
 tuple as the alarm type. Picking the style to use is simple - does the alarm
@@ -93,10 +94,10 @@ As a quick reminder, everything in the `AlarmId` is the important part when it
 comes to subscribing to and working with alarms. The `AlarmDescription` is
 informational.
 
-Alarms are public API. Alarmist recommends using Elixir modules for alarms
-where the module name is the alarm type. The module is a good place for
-documentation and helper functions related to the alarm. This also ensures that
-the alarm can be documented in Hex docs and the like.
+Alarms are public API. Alarmist recommends using Elixir modules for alarms where
+the module name is the alarm type. The module is a good place for documentation
+and helper functions related to the alarm. This also ensures that the alarm can
+be documented in Hex docs and the like.
 
 ## Managed alarms
 
@@ -106,18 +107,18 @@ alarms. This can simplify alarm handling code by removing boilerplate, removing
 hard-to-test conditional logic, and simplifying the triggering conditions to
 where visual inspection is possible.
 
-As before, networking issues make good examples. Home and business networks
-have some normal hiccups that don't require remediation. Sometimes just waiting
-a bit makes the network start working again. Code that detects a network outage
-can simply set an alarm stating it is down. `Alarmist` provides primitives for
+As before, networking issues make good examples. Home and business networks have
+some normal hiccups that don't require remediation. Sometimes just waiting a bit
+makes the network start working again. Code that detects a network outage can
+simply set an alarm stating it is down. `Alarmist` provides primitives for
 creating a managed alarm that doesn't get set until the network is down longer
 than a user-specified duration. `Alarmist` can also raise that alarm if the
 network bounces up and down frequently since that's also problematic, but in a
 way that the minimum time criteria wouldn't detect.
 
-To compose alarms using boolean logic, `Alarmist` provides the `alarm_if`
-macro. The general form is to create an Elixir module with the name of the
-managed alarm and then use `alarm_if` to express the criteria for it being set:
+To compose alarms using boolean logic, `Alarmist` provides the `alarm_if` macro.
+The general form is to create an Elixir module with the name of the managed
+alarm and then use `alarm_if` to express the criteria for it being set:
 
 ```elixir
 defmodule MyNewAlarm do
@@ -136,15 +137,15 @@ In this example, `Alarmist` will set `MyNewAlarm` only when both
 
 Alarmist provides the following options for managed alarms:
 
-* `:level` - the severity of the alarm
-* `:style` - how the alarm message is constructed. `:atom` or `:tagged_tuple`
-* `:parameters` - a list of atom keys that define a `:tagged_tuple` alarm
-* `:remedy` - a callback function to handle the alarm when set
+- `:level` - the severity of the alarm
+- `:style` - how the alarm message is constructed. `:atom` or `:tagged_tuple`
+- `:parameters` - a list of atom keys that define a `:tagged_tuple` alarm
+- `:remedy` - a callback function to handle the alarm when set
 
 ### Alarm severity
 
-Alarmist supports labeling managed alarms with severity levels matching those
-in `t:Logger.level/0`. Alarms default to the `:warning` level and intermediate
+Alarmist supports labeling managed alarms with severity levels matching those in
+`t:Logger.level/0`. Alarms default to the `:warning` level and intermediate
 alarms created internally by Alarmist default to `:debug`.
 
 The following example shows how to set an alarm's severity.
@@ -184,9 +185,8 @@ end
 The use of the `:style` and `:parameters` options is used by Alarmist to
 represent this alarm as `{NetworkDownAlarm, ifname}` where `ifname` gets
 replaced with the network interface name of interest. Of course, Alarmist
-doesn't know what network interfaces are available, so application code needs
-to call `Alarmist.add_managed_alarm/1` with each possibility. I.e.,
-`Alarmist.add_managed_alarm({NetworkDownAlarm, "eth0"})`
+doesn't know what network interfaces are available, so application code needs to
+call `Alarmist.add_managed_alarm/1` with each possibility. I.e., `Alarmist.add_managed_alarm({NetworkDownAlarm, "eth0"})`
 
 ### Remedies
 
@@ -216,9 +216,9 @@ end
 
 Callbacks have the following options:
 
-* `:retry_timeout` — time to wait for the alarm to be cleared before calling
-    the callback again (default: `:infinity`)
-* `:callback_timeout` — time to wait for the callback to run (default: 60 seconds)
+- `:retry_timeout` — time to wait for the alarm to be cleared before calling the
+  callback again (default: `:infinity`)
+- `:callback_timeout` — time to wait for the callback to run (default: 60 seconds)
 
 In this example, `Sensor.hardware_reset/0` is only called once. You could call
 it every minute that the sensor continues to not respond. E.g., the following
@@ -232,11 +232,11 @@ change would call it at the 5 minute mark, 6 minute, 7 minute, etc.
 
 Alarmist takes care when invoking remedy callbacks and handles crashes and
 hangs. The default time to wait before unceremoniously killing the process
-that's running callback is specified using the `:callback_timeout` option.
-For flapping alarms, Alarmist ensures that only one callback is running at
-a time per alarm ID. No callback queuing happens. I.e., if a callback is
-running when an alarm transitions to clear and then back to set, Alarmist
-skips running the callback on that second set.
+that's running callback is specified using the `:callback_timeout` option. For
+flapping alarms, Alarmist ensures that only one callback is running at a time
+per alarm ID. No callback queuing happens. I.e., if a callback is running when
+an alarm transitions to clear and then back to set, Alarmist skips running the
+callback on that second set.
 
 For stateful callback handling or when you have a convenient `GenServer` for
 which to receive alarm messages, it's better to subscribe to alarm events via
@@ -245,10 +245,9 @@ avoid writing somewhat nontrivial boilerplate code to execute a short function.
 
 ### Unknown alarm handling
 
-Alarm IDs that haven't been set or cleared yet are reported as `:unknown`.
-These alarms could just be due to initialization order where the code that
-reports them hasn't run yet. They could also be due to an Alarm ID being
-misspelled.
+Alarm IDs that haven't been set or cleared yet are reported as `:unknown`. These
+alarms could just be due to initialization order where the code that reports
+them hasn't run yet. They could also be due to an Alarm ID being misspelled.
 
 Managed alarms treat unknown alarms as cleared in `alarm_if` expressions. To
 change this behavior, call `unknown_as_set/1` on the alarm.
@@ -266,8 +265,8 @@ special purpose operators. The following sections document each of these.
 ### Identity
 
 Specifying an `AlarmId` by itself creates a new alarm whose state mirrors the
-original one. If the alarm state is unknown, the resulting alarm state is clear. It is useful for creating aliases that decouple alarm naming between
-projects.
+original one. If the alarm state is unknown, the resulting alarm state is clear.
+It is useful for creating aliases that decouple alarm naming between projects.
 
 ```elixir
 defmodule AliasedAlarm do
@@ -314,10 +313,10 @@ end
 
 ### Hold
 
-The `hold/2` function specifies a minimum amount of time for the new alarm to
-be set. For example, if an alarm triggers an indicator on a UI, then it may
-need to stay on for a minimum duration. While the UI could have the timer,
-creating an alarm lets other code or alarms change their behavior as well.
+The `hold/2` function specifies a minimum amount of time for the new alarm to be
+set. For example, if an alarm triggers an indicator on a UI, then it may need to
+stay on for a minimum duration. While the UI could have the timer, creating an
+alarm lets other code or alarms change their behavior as well.
 
 ```elixir
 defmodule LongerAlarm do
@@ -393,13 +392,13 @@ end
 
 The following example shows how to define an alarm that WiFi is unstable based
 on a alarm that says when WiFi is down. This is a real life example of an
-embedded device with an expensive backup cellular connection. WiFi can be
-flaky, though, so you wouldn't want to turn on the cellular connection right
-when WiFi goes down since that might be a hiccup.
+embedded device with an expensive backup cellular connection. WiFi can be flaky,
+though, so you wouldn't want to turn on the cellular connection right when WiFi
+goes down since that might be a hiccup.
 
 The following code defines a managed alarm for unstable WiFi,
-`Demo.WiFiUnstable`. The timeouts are short to make it easier to copy/paste
-into an IEx prompt and manually run.
+`Demo.WiFiUnstable`. The timeouts are short to make it easier to copy/paste into
+an IEx prompt and manually run.
 
 ```elixir
 defmodule Demo.WiFiUnstable do
