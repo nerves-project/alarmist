@@ -5,7 +5,7 @@
 defmodule Alarmist.MixProject do
   use Mix.Project
 
-  @version "0.4.2"
+  @version "0.4.3"
   @description "Manage, subscribe and create alarms compatible with Erlang's built in Alarm Handler"
   @source_url "https://github.com/nerves-project/alarmist"
 

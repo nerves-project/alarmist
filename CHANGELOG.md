@@ -6,6 +6,11 @@
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v0.4.3 - 2026-12-26
+
+* New features
+  * Add Igniter installer that includes starter examples
+
 ## v0.4.2 - 2026-06-02
 
 * Bug fixes
